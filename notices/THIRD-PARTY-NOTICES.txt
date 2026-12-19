@@ -1,0 +1,83 @@
+Hush for Windows
+Third-party models and software
+
+
+Speech recognition
+==================
+
+NVIDIA trained both Parakeet TDT models. The sherpa-onnx project converted
+NVIDIA's NeMo checkpoints to ONNX and quantized them to INT8. Hush uses
+these exports without further changes to the model weights. NVIDIA does
+not endorse these exports or Hush.
+
+NVIDIA Parakeet TDT 0.6B v2 (English)
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/nemo/parakeet-tdt-0.6b-v2
+
+NVIDIA Parakeet TDT 0.6B v3 (multilingual)
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+https://github.com/k2-fsa/sherpa-onnx/tree/master/scripts/nemo/parakeet-tdt-0.6b-v3
+
+Both models are licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0). See CC-BY-4.0.txt for the complete terms,
+including the warranty disclaimer and limitation of liability.
+https://creativecommons.org/licenses/by/4.0/
+
+
+English self-correction
+=======================
+
+Yapp Tidy by Struan Assembly, LLC
+https://huggingface.co/struan-assembly/yapp-tidy/tree/2e52a0d042396376e549f98dad8ffee9b78c82a6
+
+Hush uses the unmodified ONNX export and tokenizer. Struan Assembly
+fine-tuned ModernBERT-base for speech transcript cleanup. Both models
+use the Apache License 2.0, reproduced in sherpa-onnx-Apache-2.0.txt.
+https://huggingface.co/answerdotai/ModernBERT-base
+
+The Yapp Tidy authors used examples from SODA by Kim et al. (Ai2),
+adding synthetic disfluencies for training. SODA is licensed under
+Creative Commons Attribution 4.0 International. See CC-BY-4.0.txt.
+https://huggingface.co/datasets/allenai/soda
+https://creativecommons.org/licenses/by/4.0/
+
+
+Voice activity detection
+========================
+
+Silero VAD by the Silero Team
+https://github.com/snakers4/silero-vad
+
+The MIT license and copyright notice are in Silero-VAD-MIT.txt.
+
+
+Speech runtime
+==============
+
+sherpa-onnx 2.0.4 by the sherpa-onnx contributors
+https://github.com/k2-fsa/sherpa-onnx/tree/4d40f91e0ddedf4bc7937aee5a2ca5862785a745
+
+The managed library and native Windows x64 package are distributed under
+the Apache License 2.0 in sherpa-onnx-Apache-2.0.txt. See
+sherpa-onnx-dependencies.txt for additional notices for native components.
+Eigen 5.0.1 source code is available under the Mozilla Public License 2.0.
+https://gitlab.com/libeigen/eigen/-/tree/5.0.1
+
+ONNX Runtime 1.28.2 by Microsoft
+https://github.com/microsoft/onnxruntime/tree/v1.28.2
+
+Microsoft.ML.OnnxRuntime.Managed 1.28.0 by Microsoft
+https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime.Managed/1.28.0
+
+See ONNX-Runtime-MIT.txt and ONNX-Runtime-ThirdPartyNotices.txt for the
+license and third-party notices supplied by Microsoft.
+
+
+Audio capture
+=============
+
+NAudio 2.2.1 by Mark Heath and contributors
+https://github.com/naudio/NAudio/tree/v2.2.1
+
+See NAudio-MIT.txt for the package license. NAudio-components.txt includes
+additional notices from the WASAPI and WDL source code.

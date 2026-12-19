@@ -1,0 +1,32 @@
+<UserControl x:Class="Hush.Views.ProviderCard" Foreground="{DynamicResource Ink}"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Panel}" Padding="17">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                <Border Background="{DynamicResource AccentTint}" CornerRadius="9" Width="34" Height="34">
+                    <TextBlock x:Name="Symbol" Style="{StaticResource Icon}" Foreground="{DynamicResource AccentStrong}" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock x:Name="Title" Style="{StaticResource Label}" Margin="10,0,0,0"/>
+            </StackPanel>
+            <ComboBox x:Name="Choice" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="Choose"/>
+            <TextBlock x:Name="Explanation" Style="{StaticResource Hint}" Margin="0,10,0,0" MinHeight="55"/>
+            <StackPanel x:Name="Fields" Visibility="Collapsed">
+                <StackPanel x:Name="Custom">
+                    <TextBlock Text="OpenAI-compatible endpoint" Margin="0,8,0,5"/>
+                    <TextBox x:Name="Endpoint" MaxLength="2048" TextChanged="AddressChanged" AutomationProperties.Name="API endpoint"/>
+                </StackPanel>
+                <TextBlock Text="Model ID" Margin="0,8,0,5"/>
+                <TextBox x:Name="Model" MaxLength="256" AutomationProperties.Name="Model ID" TextChanged="Edited"/>
+                <Grid Margin="0,9,0,5">
+                    <TextBlock x:Name="KeyLabel" VerticalAlignment="Center"/>
+                    <Button x:Name="Forget" Content="Forget" Padding="5,1" FontSize="12" Click="ForgetClick" ToolTip="Remove this saved connection when you apply changes" HorizontalAlignment="Right" Foreground="{DynamicResource AccentStrong}"/>
+                </Grid>
+                <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8">
+                    <PasswordBox x:Name="Secret" Padding="10,9" MaxLength="4096" PasswordChanged="Edited" AutomationProperties.Name="API key"
+                                 Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Ink}" CaretBrush="{DynamicResource Ink}"/>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

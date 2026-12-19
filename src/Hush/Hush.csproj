@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Hush</AssemblyName>
+    <Description>Private on-device voice dictation</Description>
+    <Version>2.2.1</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF owns startup. The manifest sets DPI before any HWND exists, including the WinForms tray icon. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <ApplicationIcon>Hush.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Hush.Tests" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.4" />
+    <!-- Reuse the native ONNX Runtime already distributed with sherpa-onnx. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.28.0" />
+    <Content Include="../../correction/tagger.onnx;../../correction/tokenizer.json" LinkBase="correction" />
+    <Content Include="../../models/*.onnx;../../models/tokens.txt;../../models/README.md" LinkBase="models" />
+    <Content Include="../../models-en/*.onnx;../../models-en/tokens.txt;../../models-en/README.md" LinkBase="models-en" />
+    <Content Include="../../notices/*" LinkBase="notices" />
+    <Content Update="@(Content)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>

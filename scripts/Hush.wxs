@@ -1,0 +1,102 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Build with wix build -arch x64 -d SourceDir=... -d AppVersion=... -->
+  <Package Name="Hush" Manufacturer="Hush" Version="$(var.AppVersion)"
+           UpgradeCode="F618B426-DCFE-431F-93D2-1A0065916F8E" Scope="perUser" InstallerVersion="500">
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer version of Hush is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="none" MaximumUncompressedMediaSize="1800" />
+    <Icon Id="Hush.ico" SourceFile="$(sys.SOURCEFILEDIR)..\src\Hush\Hush.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Hush.ico" />
+
+    <!-- A running session can contain unsaved dictation. Let the user close it. -->
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="DisableShutdown" />
+    <Property Id="MSIDISABLERMRESTART" Value="1" />
+    <Property Id="REBOOT" Value="ReallySuppress" />
+
+    <!-- Keep the install tree separate from the profile in LocalAppData\Hush\Dictation. -->
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Hush">
+          <Component Id="Launcher" Guid="BD5125C0-42A7-4DA5-8886-4FEFAEE260F1">
+            <File Id="HushExe" Source="$(var.SourceDir)\Hush.exe" />
+            <RegistryValue Root="HKCU" Key="Software\Hush\Installer" Name="Version"
+                           Value="$(var.AppVersion)" Type="string" KeyPath="yes" />
+            <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Hush"
+                      Target="[#HushExe]" WorkingDirectory="INSTALLFOLDER" />
+            <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="Hush"
+                      Target="[#HushExe]" WorkingDirectory="INSTALLFOLDER" />
+            <Shortcut Id="SignInShortcut" Directory="StartupFolder" Name="Hush"
+                      Target="[#HushExe]" Arguments="--startup" WorkingDirectory="INSTALLFOLDER" />
+            <RemoveFolder Id="RemoveHush" On="uninstall" />
+            <RemoveFolder Id="RemoveEmptyUserPrograms" Directory="UserPrograms" On="uninstall" />
+          </Component>
+
+          <Directory Id="MultilingualDir" Name="models">
+            <Component Id="Multilingual" Guid="FA424936-0D3A-4E55-8178-B78F42B6FC4A">
+              <File Id="MultiDecoder" Source="$(var.SourceDir)\models\decoder.int8.onnx" />
+              <File Id="MultiEncoder" Source="$(var.SourceDir)\models\encoder.int8.onnx" />
+              <File Id="MultiJoiner" Source="$(var.SourceDir)\models\joiner.int8.onnx" />
+              <File Id="MultiVad" Source="$(var.SourceDir)\models\silero_vad.onnx" />
+              <File Id="MultiTokens" Source="$(var.SourceDir)\models\tokens.txt" />
+              <File Id="MultiReadme" Source="$(var.SourceDir)\models\README.md" />
+              <RegistryValue Root="HKCU" Key="Software\Hush\Installer" Name="Multilingual"
+                             Value="$(var.AppVersion)" Type="string" KeyPath="yes" />
+              <RemoveFolder Id="RemoveMultilingual" On="uninstall" />
+            </Component>
+          </Directory>
+
+          <Directory Id="EnglishDir" Name="models-en">
+            <Component Id="English" Guid="202BA5ED-F534-4E3B-BBD1-F17110C58298">
+              <File Id="EnglishDecoder" Source="$(var.SourceDir)\models-en\decoder.int8.onnx" />
+              <File Id="EnglishEncoder" Source="$(var.SourceDir)\models-en\encoder.int8.onnx" />
+              <File Id="EnglishJoiner" Source="$(var.SourceDir)\models-en\joiner.int8.onnx" />
+              <File Id="EnglishVad" Source="$(var.SourceDir)\models-en\silero_vad.onnx" />
+              <File Id="EnglishTokens" Source="$(var.SourceDir)\models-en\tokens.txt" />
+              <File Id="EnglishReadme" Source="$(var.SourceDir)\models-en\README.md" />
+              <RegistryValue Root="HKCU" Key="Software\Hush\Installer" Name="English"
+                             Value="$(var.AppVersion)" Type="string" KeyPath="yes" />
+              <RemoveFolder Id="RemoveEnglish" On="uninstall" />
+            </Component>
+          </Directory>
+
+          <Directory Id="CorrectionDir" Name="correction">
+            <Component Id="Correction" Guid="1B8190CE-7525-41E4-B5EF-B3CA3A13B30E">
+              <File Id="CorrectionTagger" Source="$(var.SourceDir)\correction\tagger.onnx" />
+              <File Id="CorrectionTokenizer" Source="$(var.SourceDir)\correction\tokenizer.json" />
+              <RegistryValue Root="HKCU" Key="Software\Hush\Installer" Name="Correction"
+                             Value="$(var.AppVersion)" Type="string" KeyPath="yes" />
+              <RemoveFolder Id="RemoveCorrection" On="uninstall" />
+            </Component>
+          </Directory>
+
+          <Directory Id="NoticesDir" Name="notices">
+            <Component Id="Notices" Guid="23C1E66A-EAC6-4741-9000-CC9BDF1534C0">
+              <File Source="$(var.SourceDir)\notices\CC-BY-4.0.txt" />
+              <File Source="$(var.SourceDir)\notices\dotnet-LICENSE.txt" />
+              <File Source="$(var.SourceDir)\notices\dotnet-THIRD-PARTY-NOTICES.txt" />
+              <File Source="$(var.SourceDir)\notices\dotnet-WindowsDesktop-LICENSE.txt" />
+              <File Source="$(var.SourceDir)\notices\NAudio-components.txt" />
+              <File Source="$(var.SourceDir)\notices\NAudio-MIT.txt" />
+              <File Source="$(var.SourceDir)\notices\ONNX-Runtime-MIT.txt" />
+              <File Source="$(var.SourceDir)\notices\ONNX-Runtime-ThirdPartyNotices.txt" />
+              <File Source="$(var.SourceDir)\notices\sherpa-onnx-Apache-2.0.txt" />
+              <File Source="$(var.SourceDir)\notices\sherpa-onnx-dependencies.txt" />
+              <File Source="$(var.SourceDir)\notices\Silero-VAD-MIT.txt" />
+              <File Source="$(var.SourceDir)\notices\THIRD-PARTY-NOTICES.txt" />
+              <RegistryValue Root="HKCU" Key="Software\Hush\Installer" Name="Notices"
+                             Value="$(var.AppVersion)" Type="string" KeyPath="yes" />
+              <RemoveFolder Id="RemoveNotices" On="uninstall" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Hush" Title="Hush" Level="1">
+      <ComponentRef Id="Launcher" />
+      <ComponentRef Id="Multilingual" />
+      <ComponentRef Id="English" />
+      <ComponentRef Id="Correction" />
+      <ComponentRef Id="Notices" />
+    </Feature>
+  </Package>
+</Wix>

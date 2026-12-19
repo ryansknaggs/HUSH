@@ -1,0 +1,27 @@
+<UserControl x:Class="Hush.Views.ProvidersPage" Foreground="{DynamicResource Ink}"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:Hush.Views">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,5,0">
+            <Border Background="{DynamicResource AccentPale}" CornerRadius="13" Padding="18,13">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Label}" Text="Where Hush processes your voice"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="For a slower PC, choose a speech API. For offline dictation, keep both steps on device. Only the current dictation is shared. API charges and provider retention policies may apply."/>
+                </StackPanel>
+            </Border>
+            <Grid Margin="0,14,0,13">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <views:ProviderCard x:Name="Speech"/>
+                <views:ProviderCard x:Name="Cleanup" Grid.Column="2"/>
+            </Grid>
+            <TextBlock Style="{StaticResource Hint}" Text="Saved connections are encrypted under your Windows account. Switching providers keeps saved keys. Choose Forget and apply to remove one."/>
+            <WrapPanel Margin="0,14,0,0">
+                <Button x:Name="Save" Style="{StaticResource Action}" Content="Apply changes" Click="Apply"/>
+                <Button x:Name="Test" Margin="8,0,0,0" Content="Test connection" Click="TestConnection" BorderBrush="{DynamicResource Line}"
+                        ToolTip="Test selected APIs with one second of silence and a sample sentence. API charges may apply."/>
+                <Button x:Name="Offline" Margin="8,0,0,0" Content="Use on-device only" Click="UseLocal"/>
+            </WrapPanel>
+            <TextBlock x:Name="Status" Style="{StaticResource Hint}" Margin="0,9,0,4" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,99 @@
+<Window x:Class="Hush.Views.DictationDock" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:Hush.Views"
+        Title="Hush dock" WindowStyle="None" ResizeMode="NoResize" WindowStartupLocation="Manual"
+        ShowInTaskbar="False" ShowActivated="False" Topmost="True" AllowsTransparency="True"
+        Background="Transparent" FontFamily="Segoe UI" SizeToContent="WidthAndHeight" UseLayoutRounding="True">
+    <Window.Resources>
+        <Style TargetType="Button" x:Key="DockTool" BasedOn="{StaticResource Tool}">
+            <Setter Property="Foreground" Value="{DynamicResource RecorderText}"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="29"/>
+            <Setter Property="Height" Value="29"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel LastChildFill="True">
+        <Border x:Name="Notice" Background="{DynamicResource RecorderSurface}" CornerRadius="16" Padding="15,9" BorderBrush="{DynamicResource RecorderEdge}" BorderThickness="1"
+                MaxWidth="310" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock x:Name="NoticeText" FontSize="13" Foreground="White" TextWrapping="Wrap" TextAlignment="Center"/>
+        </Border>
+        <Border x:Name="Shell" CornerRadius="23" BorderBrush="{DynamicResource RecorderEdge}" Background="{DynamicResource RecorderBackground}"
+                BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border.ContextMenu>
+                <ContextMenu Opened="OnMenuOpened">
+                    <MenuItem Header="Dock left" Tag="Left" Click="ChooseEdge"/>
+                    <MenuItem Header="Dock right" Tag="Right" Click="ChooseEdge"/>
+                    <MenuItem Header="Dock at bottom" Tag="Bottom" Click="ChooseEdge"/>
+                    <Separator/>
+                    <MenuItem x:Name="BarItem" Header="Mini bar" Click="ShowBar"/>
+                    <MenuItem x:Name="CompactItem" Header="Compact dock" Click="ShowCompact"/>
+                    <MenuItem x:Name="PanelItem" Header="Dictation panel" Click="ShowPanel"/>
+                    <MenuItem Header="Open Hush" Click="OpenMain"/>
+                    <MenuItem Header="Hide in tray" Click="HideDock"/>
+                </ContextMenu>
+            </Border.ContextMenu>
+            <DockPanel x:Name="DockBody" Margin="5">
+                <Border x:Name="Grip" Background="Transparent" Cursor="SizeAll" Width="20" MinHeight="18"
+                        ToolTip="Drag to the left, right or bottom of a screen" AutomationProperties.Name="Drag dock">
+                  <Grid>
+                    <Grid x:Name="MiniBar" Width="94" Height="28" Visibility="Collapsed" IsHitTestVisible="False">
+                        <Border x:Name="Track" Width="86" Height="10" CornerRadius="14"
+                                Background="{DynamicResource RecorderBackground}" BorderThickness="1" BorderBrush="{DynamicResource RecorderEdge}"/>
+                        <views:SoundWave x:Name="MiniWave" Compact="True" Width="84" Height="22" Visibility="Collapsed"/>
+                    </Grid>
+                    <Path x:Name="Dots" Fill="{DynamicResource RecorderText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Data="M0 0 h2 v2 h-2 Z M5 0 h2 v2 h-2 Z M0 5 h2 v2 h-2 Z M5 5 h2 v2 h-2 Z M0 10 h2 v2 h-2 Z M5 10 h2 v2 h-2 Z"/>
+                  </Grid>
+                </Border>
+                <StackPanel x:Name="Strip" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Button x:Name="StripRecord" Style="{StaticResource DockTool}" Height="34" Width="34"
+                            FontSize="17" Background="{DynamicResource Accent}" Foreground="{StaticResource OnAccent}"
+                            Content="&#xE720;" Click="RecordClick"/>
+                    <Grid x:Name="StripWaveBox" Width="88" Height="32" Margin="5,0" ToolTip="Open Hush" Cursor="Hand" MouseLeftButtonUp="OpenMain">
+                        <views:SoundWave x:Name="StripWave" Compact="True" IsHitTestVisible="False"/>
+                        <TextBlock x:Name="StripBusy" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   FontSize="11" Visibility="Collapsed" Text="Transcribing"/>
+                    </Grid>
+                    <TextBlock x:Name="Time" Foreground="White" Text="00:00" FontSize="12" Visibility="Collapsed"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,2"/>
+                    <Button x:Name="Discard" Style="{StaticResource DockTool}" Visibility="Collapsed" Content="&#xE711;"
+                            Click="CancelClick" AutomationProperties.Name="Discard recording" ToolTip="Discard recording"/>
+                    <Button x:Name="Expand" Style="{StaticResource DockTool}" Content="&#xE70E;" Click="ShowPanel"
+                            ToolTip="Expand dictation panel" AutomationProperties.Name="Expand dictation panel"/>
+                    <Button x:Name="StripRestore" Style="{StaticResource DockTool}" Content="&#xE8A7;" Click="OpenMain"
+                            ToolTip="Open Hush" AutomationProperties.Name="Open Hush"/>
+                    <Button x:Name="StripOptions" Style="{StaticResource DockTool}" Content="&#xE712;" Click="ShowMenu"
+                            ToolTip="Dock position and options" AutomationProperties.Name="Dock position and options"/>
+                </StackPanel>
+                <Grid x:Name="Panel" Visibility="Collapsed" Width="359" Height="146" Margin="5,0,3,0">
+                    <views:SoundWave x:Name="PanelWave" IsHitTestVisible="False" Width="161" Height="99"
+                                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,4"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,1,0">
+                        <Button x:Name="Collapse" Style="{StaticResource DockTool}" Content="&#xE921;" FontSize="12" Click="ShowBar"
+                                ToolTip="Mini bar" AutomationProperties.Name="Mini bar"/>
+                        <Button x:Name="PanelRestore" Style="{StaticResource DockTool}" Content="&#xE8A7;" Click="OpenMain"
+                                ToolTip="Open Hush" AutomationProperties.Name="Open Hush"/>
+                        <Button Style="{StaticResource DockTool}" Content="&#xE712;" Click="ShowMenu"
+                                ToolTip="Dock position and options" AutomationProperties.Name="Dock position and options"/>
+                    </StackPanel>
+                    <StackPanel Margin="6,13,0,0" HorizontalAlignment="Left">
+                        <TextBlock Text="Hush" Foreground="{DynamicResource RecorderText}" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Name="PanelTitle" Text="Ready to dictate" Foreground="White" FontWeight="SemiBold"
+                                   FontSize="20" Margin="0,9,0,2"/>
+                        <TextBlock x:Name="PanelHint" Foreground="{DynamicResource RecorderText}" FontSize="12" Text="Hold Ctrl + Alt + Space"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button x:Name="PanelRecord" Foreground="{StaticResource OnAccent}" Background="{DynamicResource Accent}" Padding="12,7" Click="RecordClick" Focusable="False">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="PanelIcon" Style="{StaticResource Icon}" FontSize="15" Text="&#xE720;"/>
+                                    <TextBlock x:Name="PanelLabel" Text="Start dictation" FontSize="13" Margin="7,0,0,0"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="PanelDiscard" Style="{StaticResource DockTool}" Content="&#xE711;" Click="CancelClick"
+                                    Margin="7,0,0,0" ToolTip="Discard recording" AutomationProperties.Name="Discard recording" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</Window>

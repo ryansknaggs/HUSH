@@ -1,0 +1,79 @@
+<UserControl Foreground="{DynamicResource Ink}" x:Class="Hush.Views.SettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:Hush.Views">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{StaticResource Panel}" Padding="22,9">
+                <StackPanel>
+                    <DockPanel Style="{StaticResource Setting}">
+                        <ComboBox x:Name="Appearance" Width="195" DockPanel.Dock="Right" Margin="16,0,0,0"
+                                  AutomationProperties.Name="Appearance" SelectionChanged="ChangeAppearance"/>
+                        <StackPanel>
+                            <TextBlock Text="Appearance" Style="{StaticResource Label}"/>
+                            <TextBlock Text="Follow Windows or always use light or dark mode." Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Height="1" Background="{DynamicResource Line}"/>
+                    <views:AccentPicker x:Name="Colors"/>
+                    <Border Height="1" Background="{DynamicResource Line}"/>
+                    <DockPanel Style="{StaticResource Setting}">
+                        <ComboBox x:Name="Hotkey" Width="195" DockPanel.Dock="Right" Margin="16,0,0,0"
+                                  AutomationProperties.Name="Global shortcut" SelectionChanged="Changed"/>
+                        <StackPanel>
+                            <TextBlock Text="Dictation shortcut" Style="{StaticResource Label}"/>
+                            <TextBlock Text="Hold all three keys to record. Release any key to finish." Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Height="1" Background="{DynamicResource Line}"/>
+                    <DockPanel Style="{StaticResource Setting}">
+                        <ComboBox x:Name="EdgeSelector" Width="195" DockPanel.Dock="Right" Margin="16,0,0,0"
+                                  AutomationProperties.Name="Dock position" SelectionChanged="ChangeEdge"/>
+                        <StackPanel>
+                            <TextBlock Text="Dock position" Style="{StaticResource Label}"/>
+                            <TextBlock Text="Drag the mini bar to an edge. Click to record or right-click to change size or open Hush." Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Height="1" Background="{DynamicResource Line}"/>
+                    <DockPanel Style="{StaticResource Setting}">
+                        <CheckBox x:Name="Typing" AutomationProperties.Name="Type into other apps" DockPanel.Dock="Right" Margin="16,0,0,0" Click="Changed"/>
+                        <StackPanel>
+                            <TextBlock Text="Type into other apps" Style="{StaticResource Label}"/>
+                            <TextBlock Text="Keep the same text field focused while using the shortcut. If it changes, copy the text from Hush." Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Height="1" Background="{DynamicResource Line}"/>
+                    <DockPanel Style="{StaticResource Setting}">
+                        <CheckBox x:Name="Corrections" AutomationProperties.Name="Spoken self-corrections" DockPanel.Dock="Right" Margin="16,0,0,0" Click="Changed"/>
+                        <StackPanel>
+                            <TextBlock Text="Spoken self-corrections" Style="{StaticResource Label}"/>
+                            <TextBlock x:Name="CorrectionHint" Text="In English, say “Tuesday, actually, make that Wednesday” to keep just “Wednesday”." Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Height="1" Background="{DynamicResource Line}"/>
+                    <DockPanel Style="{StaticResource Setting}">
+                        <CheckBox x:Name="Fillers" AutomationProperties.Name="Remove English filler sounds" DockPanel.Dock="Right" Margin="16,0,0,0" Click="Changed"/>
+                        <StackPanel>
+                            <TextBlock Text="Remove filler sounds" Style="{StaticResource Label}"/>
+                            <TextBlock Text="Remove hesitations like “um” and “uh” in English mode." Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Border Height="1" Background="{DynamicResource Line}"/>
+                    <DockPanel Style="{StaticResource Setting}">
+                        <CheckBox x:Name="History" AutomationProperties.Name="Keep dictations after quitting" DockPanel.Dock="Right" Margin="16,0,0,0" Click="Changed"/>
+                        <StackPanel>
+                            <TextBlock Text="Keep dictations after quitting" Style="{StaticResource Label}"/>
+                            <TextBlock Text="Encrypt up to 50 transcripts under your Windows account. Turning this off removes the saved copy. Audio is never saved." Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Panel}" Margin="0,16,0,0" Background="{DynamicResource AccentPale}">
+                <StackPanel>
+                    <TextBlock x:Name="VersionLabel" Style="{StaticResource Label}"/>
+                    <TextBlock Style="{StaticResource Hint}" LineHeight="21" Text="On-device speech uses Silero VAD and Parakeet v2 for English or v3 for 25 languages. Speech APIs use their own language detection. Each recording stops after five minutes."/>
+                    <TextBlock Style="{StaticResource Hint}" Text="The installed app starts as a mini bar when you sign in. Manage Hush in Windows Settings → Apps → Startup. Closing the window keeps Hush in the system tray."/>
+                </StackPanel>
+            </Border>
+            <Button x:Name="Quit" Content="Quit Hush" HorizontalAlignment="Left" Margin="0,14,0,0" BorderBrush="{DynamicResource Line}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

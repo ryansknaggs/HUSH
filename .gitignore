@@ -1,0 +1,12 @@
+bin/
+obj/
+.packages/
+.dotnet/
+.vs/
+models/
+models-en/
+/correction/
+work/
+dist/
+*.user
+TestResults/
